@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
   :root{
     --navy-900:#0B1F3A;
@@ -23,10 +24,21 @@
     --text-muted:#5C6B84;
     --ring:#BFE0FF;
   }
-  *{margin:0;padding:0;box-sizing:border-box;}
+
+  *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+  }
+
   body{
     font-family:'Inter',sans-serif;
-    background:linear-gradient(150deg,var(--navy-900) 0%,var(--navy-800) 55%,var(--navy-700) 100%);
+    background:linear-gradient(
+      150deg,
+      var(--navy-900) 0%,
+      var(--navy-800) 55%,
+      var(--navy-700) 100%
+    );
     min-height:100vh;
     color:var(--text-dark);
     display:flex;
@@ -35,69 +47,570 @@
     position:relative;
     overflow-x:hidden;
   }
+
   body::before{
-    content:"";position:fixed;inset:0;
-    background:radial-gradient(ellipse 600px 400px at 85% 5%, rgba(43,108,181,.28), transparent 60%);
+    content:"";
+    position:fixed;
+    inset:0;
+    background:radial-gradient(
+      ellipse 600px 400px at 85% 5%,
+      rgba(43,108,181,.28),
+      transparent 60%
+    );
     pointer-events:none;
   }
-  .cross{
-    display:inline-flex;align-items:center;justify-content:center;
-    position:relative;flex-shrink:0;
-  }
-  .cross::before,.cross::after{
-    content:"";position:absolute;background:currentColor;border-radius:2px;
-  }
-  .cross::before{width:100%;height:34%;top:33%;left:0;}
-  .cross::after{height:100%;width:34%;left:33%;top:0;}
 
   .page{
-    width:100%;max-width:420px;
-    position:relative;z-index:1;
-    display:flex;flex-direction:column;
+    width:100%;
+    max-width:420px;
+    position:relative;
+    z-index:1;
+    display:flex;
+    flex-direction:column;
     align-items:center;
   }
 
   /* Logo / header */
   .logo-badge{
-    width:96px;height:96px;border-radius:26px;
+    width:96px;
+    height:96px;
+    border-radius:26px;
     background:var(--white);
-    display:flex;align-items:center;justify-content:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
     box-shadow:0 20px 40px -14px rgba(0,0,0,.5);
     margin-bottom:18px;
+    overflow:hidden;
   }
-  .logo-badge svg{width:64px;height:64px;}
+
+  .logo-badge img{
+    width:76px;
+    height:76px;
+    object-fit:contain;
+    display:block;
+  }
+
   h1{
-    font-family:'Manrope',sans-serif;font-weight:800;
-    color:var(--white);font-size:26px;text-align:center;
+    font-family:'Manrope',sans-serif;
+    font-weight:800;
+    color:var(--white);
+    font-size:26px;
+    text-align:center;
     letter-spacing:-0.01em;
   }
+
   .tagline{
-    color:rgba(255,255,255,.72);font-size:14px;text-align:center;
-    margin-top:6px;margin-bottom:6px;max-width:300px;
+    color:rgba(255,255,255,.72);
+    font-size:14px;
+    text-align:center;
+    margin-top:6px;
+    margin-bottom:6px;
+    max-width:300px;
   }
+
   .status{
-    display:inline-flex;align-items:center;gap:7px;
-    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);
-    color:var(--ring);font-size:12.5px;font-weight:700;
-    padding:7px 14px;border-radius:999px;margin:16px 0 30px;
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    background:rgba(255,255,255,.1);
+    border:1px solid rgba(255,255,255,.16);
+    color:var(--ring);
+    font-size:12.5px;
+    font-weight:700;
+    padding:7px 14px;
+    border-radius:999px;
+    margin:16px 0 30px;
   }
-  .status .dot{width:6px;height:6px;border-radius:50%;background:#3FBE7E;}
-  .status .dot.closed{background:var(--red-500);}
+
+  .status .dot{
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:#3FBE7E;
+  }
+
+  .status .dot.closed{
+    background:var(--red-500);
+  }
 
   .hours{
-    width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);
-    border-radius:14px;padding:14px 18px;margin-bottom:28px;
+    width:100%;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.14);
+    border-radius:14px;
+    padding:14px 18px;
+    margin-bottom:28px;
   }
+
   .hours-row{
-    display:flex;justify-content:space-between;align-items:center;
-    padding:6px 0;font-size:13.5px;color:rgba(255,255,255,.7);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:6px 0;
+    font-size:13.5px;
+    color:rgba(255,255,255,.7);
   }
-  .hours-row + .hours-row{border-top:1px solid rgba(255,255,255,.1);}
-  .hours-row strong{color:var(--white);font-family:'Manrope',sans-serif;font-weight:700;}
+
+  .hours-row + .hours-row{
+    border-top:1px solid rgba(255,255,255,.1);
+  }
+
+  .hours-row strong{
+    color:var(--white);
+    font-family:'Manrope',sans-serif;
+    font-weight:700;
+  }
 
   /* Links */
-  .links{width:100%;display:flex;flex-direction:column;gap:14px;}
+  .links{
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+
   .link-card{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    background:var(--white);
+    border-radius:16px;
+    padding:16px 18px;
+    box-shadow:0 14px 30px -16px rgba(0,0,0,.4);
+    transition:transform .18s ease, box-shadow .18s ease;
+    text-decoration:none;
+    color:inherit;
+  }
+
+  .link-card:active{
+    transform:scale(.98);
+  }
+
+  @media(hover:hover){
+    .link-card:hover{
+      transform:translateY(-3px);
+      box-shadow:0 20px 36px -16px rgba(0,0,0,.45);
+    }
+  }
+
+  .link-icon{
+    width:44px;
+    height:44px;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+  }
+
+  .link-icon svg{
+    width:22px;
+    height:22px;
+  }
+
+  .link-icon.wa{
+    background:#E4F7EC;
+  }
+
+  .link-icon.pin{
+    background:var(--red-100);
+  }
+
+  .link-icon.mail{
+    background:#E4EEF9;
+  }
+
+  .link-text{
+    flex:1;
+    min-width:0;
+  }
+
+  .link-text strong{
+    display:block;
+    font-family:'Manrope',sans-serif;
+    font-size:15px;
+    color:var(--navy-900);
+    margin-bottom:2px;
+  }
+
+  .link-text span{
+    display:block;
+    font-size:12.5px;
+    color:var(--text-muted);
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+
+  .link-arrow{
+    color:var(--text-muted);
+    flex-shrink:0;
+  }
+
+  .link-arrow svg{
+    width:16px;
+    height:16px;
+  }
+
+  footer{
+    margin-top:38px;
+    text-align:center;
+    color:rgba(255,255,255,.5);
+    font-size:12px;
+  }
+
+  footer .brand{
+    color:rgba(255,255,255,.75);
+    font-weight:700;
+    font-family:'Manrope',sans-serif;
+  }
+
+  /* Tablet */
+  @media (min-width:700px) and (max-width:999px){
+    body{
+      padding:48px 32px;
+      align-items:center;
+    }
+
+    .page{
+      max-width:720px;
+    }
+
+    .links{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:16px;
+    }
+
+    .link-card{
+      min-height:94px;
+    }
+
+    .links .link-card:last-child:nth-child(odd){
+      grid-column:1 / -1;
+    }
+  }
+
+  /* Computador */
+  @media (min-width:1000px){
+    body{
+      padding:48px;
+      align-items:center;
+    }
+
+    .page{
+      max-width:1100px;
+      min-height:620px;
+      display:grid;
+      grid-template-columns:minmax(300px,380px) minmax(480px,1fr);
+      grid-template-areas:
+        "logo links"
+        "title links"
+        "tagline links"
+        "status links"
+        "hours links"
+        "footer footer";
+      column-gap:64px;
+      row-gap:12px;
+      align-items:start;
+    }
+
+    .logo-badge{
+      grid-area:logo;
+      justify-self:center;
+      width:124px;
+      height:124px;
+      border-radius:32px;
+      margin:0 0 10px;
+    }
+
+    .logo-badge img{
+      width:96px;
+      height:96px;
+    }
+
+    h1{
+      grid-area:title;
+      font-size:38px;
+      margin:0;
+    }
+
+    .tagline{
+      grid-area:tagline;
+      font-size:16px;
+      max-width:360px;
+      justify-self:center;
+      margin:0;
+    }
+
+    .status{
+      grid-area:status;
+      justify-self:center;
+      margin:12px 0 8px;
+    }
+
+    .hours{
+      grid-area:hours;
+      margin:0;
+      max-width:380px;
+    }
+
+    .links{
+      grid-area:links;
+      align-self:center;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+      width:100%;
+    }
+
+    .link-card{
+      min-height:96px;
+      padding:20px 24px;
+      border-radius:20px;
+    }
+
+    .link-icon{
+      width:54px;
+      height:54px;
+      border-radius:15px;
+    }
+
+    .link-icon svg{
+      width:27px;
+      height:27px;
+    }
+
+    .link-text strong{
+      font-size:17px;
+    }
+
+    .link-text span{
+      font-size:14px;
+    }
+
+    footer{
+      grid-area:footer;
+      width:100%;
+      margin-top:34px;
+      padding-top:22px;
+      border-top:1px solid rgba(255,255,255,.12);
+    }
+  }
+
+  /* Monitores grandes */
+  @media (min-width:1400px){
+    .page{
+      max-width:1240px;
+      grid-template-columns:420px minmax(560px,1fr);
+      column-gap:90px;
+    }
+
+    .link-card{
+      min-height:104px;
+    }
+  }
+
+  /* Celulares pequenos */
+  @media (max-width:380px){
+    body{
+      padding:38px 14px 28px;
+    }
+
+    .logo-badge{
+      width:82px;
+      height:82px;
+      border-radius:22px;
+    }
+
+    .logo-badge img{
+      width:64px;
+      height:64px;
+    }
+
+    h1{
+      font-size:23px;
+    }
+
+    .link-card{
+      padding:14px;
+      gap:11px;
+    }
+
+    .link-icon{
+      width:40px;
+      height:40px;
+    }
+
+    .hours{
+      padding:12px 14px;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+  <div class="logo-badge">
+    <img src="logo_farmaclin_correta.png" alt="Logomarca FarmaClin">
+  </div>
+
+  <h1>FarmaClin</h1>
+
+  <p class="tagline">
+    Perto de você, cuidando do que importa
+  </p>
+
+  <div class="status" id="statusBadge">
+    <span class="dot" id="statusDot"></span>
+    <span id="statusText">Aberto agora</span>
+  </div>
+
+  <div class="hours">
+    <div class="hours-row">
+      <span>Seg – Qua</span>
+      <strong>7h às 20h</strong>
+    </div>
+
+    <div class="hours-row">
+      <span>Qui – Dom</span>
+      <strong>7h às 22h</strong>
+    </div>
+  </div>
+
+  <div class="links">
+
+    <a
+      class="link-card"
+      href="https://wa.me/5571982805525?text=Ol%C3%A1%21%20Vim%20pelo%20link%20da%20FarmaClin%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es."
+      target="_blank"
+      rel="noopener"
+    >
+      <span class="link-icon wa">
+        <svg viewBox="0 0 32 32" fill="#25D366">
+          <path d="M16.001 3C9.107 3 3.5 8.607 3.5 15.5c0 2.42.68 4.68 1.86 6.6L3 29l7.09-2.32a12.44 12.44 0 0 0 5.91 1.5h.005c6.894 0 12.5-5.607 12.5-12.5S22.895 3 16.001 3zm0 22.7h-.004a10.33 10.33 0 0 1-5.27-1.45l-.378-.225-3.94 1.29 1.31-3.84-.246-.395a10.19 10.19 0 0 1-1.573-5.58c0-5.688 4.63-10.31 10.31-10.31 2.755 0 5.345 1.073 7.29 3.02a10.24 10.24 0 0 1 3.02 7.29c0 5.687-4.63 10.2-10.52 10.2zm5.65-7.65c-.31-.155-1.83-.905-2.115-1.008-.284-.104-.49-.155-.697.155-.207.31-.8 1.008-.982 1.215-.18.207-.362.233-.672.078-.31-.155-1.31-.483-2.494-1.54-.922-.822-1.545-1.838-1.726-2.148-.18-.31-.02-.478.136-.633.14-.14.31-.362.465-.543.155-.18.207-.31.31-.517.104-.207.052-.388-.026-.543-.078-.155-.697-1.68-.955-2.302-.252-.605-.508-.523-.697-.533l-.594-.01c-.207 0-.543.078-.827.388-.284.31-1.086 1.06-1.086 2.585s1.112 2.998 1.267 3.205c.155.207 2.19 3.345 5.31 4.69.742.32 1.32.512 1.77.655.744.237 1.42.203 1.955.123.596-.089 1.83-.748 2.088-1.47.258-.723.258-1.343.18-1.47-.077-.128-.284-.207-.594-.362z"/>
+        </svg>
+      </span>
+
+      <span class="link-text">
+        <strong>Fale no WhatsApp</strong>
+        <span>(71) 98280-5525</span>
+      </span>
+
+      <span class="link-arrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18l6-6-6-6"/>
+        </svg>
+      </span>
+    </a>
+
+    <a
+      class="link-card"
+      href="https://www.google.com/maps/search/?api=1&query=Pra%C3%A7a+Vinte+de+Agosto%2C+107%2C+S%C3%A3o+Gon%C3%A7alo+dos+Campos%2C+BA%2C+44330-000"
+      target="_blank"
+      rel="noopener"
+    >
+      <span class="link-icon pin">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#D6293E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+      </span>
+
+      <span class="link-text">
+        <strong>Como chegar</strong>
+        <span>Praça Vinte de Agosto, 107 — São Gonçalo dos Campos, BA</span>
+      </span>
+
+      <span class="link-arrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18l6-6-6-6"/>
+        </svg>
+      </span>
+    </a>
+
+    <a
+      class="link-card"
+      href="mailto:farmaclin.sgc@outlook.com"
+    >
+      <span class="link-icon mail">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2B6CB5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="5" width="18" height="14" rx="2"/>
+          <path d="m3 7 9 6 9-6"/>
+        </svg>
+      </span>
+
+      <span class="link-text">
+        <strong>Enviar e-mail</strong>
+        <span>farmaclin.sgc@outlook.com</span>
+      </span>
+
+      <span class="link-arrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18l6-6-6-6"/>
+        </svg>
+      </span>
+    </a>
+
+  </div>
+
+  <footer>
+    <span class="brand">FarmaClin</span>
+    · Medicamentos · Perfumaria · Higiene · Conveniência
+  </footer>
+
+</div>
+
+<script>
+(function(){
+
+  var now = new Date();
+
+  var day = now.getDay();
+
+  var hour =
+    now.getHours() +
+    now.getMinutes() / 60;
+
+  var closeHour =
+    (day >= 1 && day <= 3)
+      ? 20
+      : 22;
+
+  var isOpen =
+    hour >= 7 &&
+    hour < closeHour;
+
+  var dot =
+    document.getElementById('statusDot');
+
+  var text =
+    document.getElementById('statusText');
+
+  if(isOpen){
+
+    text.textContent =
+      'Aberto agora · fecha às ' +
+      closeHour +
+      'h';
+
+  }else{
+
+    dot.classList.add('closed');
+
+    text.textContent =
+      'Fechado agora · abre às 7h';
+
+  }
+
+})();
+</script>
+
+</body>
+</html>  .link-card{
     display:flex;align-items:center;gap:14px;
     background:var(--white);
     border-radius:16px;
